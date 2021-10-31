@@ -1,5 +1,3 @@
-# Installing QuarkJ
-
 ### On Windows
 1. Download the latest release of Quark.jar from [Quark releases page](http://github.com/Tapeline/quark/releases)
 2. Make sure you have at least Java 8 installed. If not - [go to the Oracle Java Download Page](https://www.java.com/ru/download/manual.jsp)
