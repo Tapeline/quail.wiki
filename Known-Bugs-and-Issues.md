@@ -4,3 +4,4 @@
 
 ### v0.2-alpha
 - errors on functions without arguments
+- `break` stops entire program
