@@ -1,7 +1,7 @@
 ### v0.1-alpha
 - no operator priority. 2 + 2 * 2 = 8 (Yep, not 6)
-- _. symbol in string breaks everything_ **Fixed in v0.3-alpha**
+- . symbol in string breaks everything `Fixed in v0.3-alpha`
 
 ### v0.2-alpha
-- errors on functions without arguments
-- `break` stops entire program
+- errors on functions without arguments `Fixed in v0.3-alpha`
+- `break` stops entire program `Fixed in v0.3-alpha`
