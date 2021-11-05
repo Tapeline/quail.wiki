@@ -22,5 +22,7 @@ And the program starts!
 
 ### Getting errors
 100 code (QLexer) - you have misspelled something
+
 101 code (QParser) - seems something is out of order
+
 102 code (QNodeRunner) - some logical errors
