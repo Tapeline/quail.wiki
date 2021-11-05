@@ -1,3 +1,6 @@
+### Cannot track when bug appeared
+- NullPointerException when parsing `Fixed in v0.3-alpha`
+
 ### v0.1-alpha
 - no operator priority. 2 + 2 * 2 = 8 (Yep, not 6)
 - . symbol in string breaks everything `Fixed in v0.3-alpha`
