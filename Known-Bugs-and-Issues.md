@@ -8,3 +8,7 @@
 ### v0.2-alpha
 - errors on functions without arguments `Fixed in v0.3-alpha`
 - `break` stops entire program `Fixed in v0.3-alpha`
+
+### v0.4-alpha
+- It's necessary to put a whitespace between `file_write`, `file_append` and `(path, content)`
+- every accepts only variables and literals. E.g. `every word in "hello, world!".split(" ")` won't work
