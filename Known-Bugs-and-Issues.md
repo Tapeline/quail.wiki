@@ -1,3 +1,5 @@
+## Bug history for QUARK
+
 ### Cannot track when bug appeared
 - NullPointerException when parsing `Fixed in v0.3-alpha`
 
