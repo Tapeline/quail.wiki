@@ -71,6 +71,7 @@ unlock variable  # Opposite to block
 destroy variable  # Deletes variable from memory
 
 ```
+> To be done
 
 ## 3. Binary operators
 
