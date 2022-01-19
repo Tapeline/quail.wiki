@@ -1,3 +1,5 @@
+# Outdated for 0.5! To be rewritten
+
 ### Staring the QInterpreter
 
 So, it's pretty simple.
