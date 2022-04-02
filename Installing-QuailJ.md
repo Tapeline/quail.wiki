@@ -11,4 +11,5 @@
 4. Type in terminal `java -jar QuailReforged.jar`
 
 
-Now, go see the "Using the QInterpreter" page.
+### Starting
+`java -jar QuailReforged.jar "path" debug`
