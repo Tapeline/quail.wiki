@@ -1,5 +1,15 @@
 # Getting started with Quail
 
+```
+-~=# Notice! #=~-
+This guide is created
+for somewhat expirienced
+programmers. If you barely
+don't know anything in
+programming, then you
+might want to see Quail.Book
+```
+
 ## 1. Types
 
 ### 1.1 Overview
@@ -87,27 +97,27 @@ E.g `2 + 2`
 
 ### 3.2 Subtraction operator
 
-| a      | b      | Description                                   |
-| ------ | ------ | --------------------------------------------- |
-| Number | Number | Subtract b from a                             |
-| String | String | Remove all b in a ("hello" -  "llo" -> "he")  |
-| List   | List   | Remove all b in a ([3, 5, 7] - [7] -> [3, 5]) |
+| a      | b      | Description                                    |
+| ------ | ------ | ---------------------------------------------- |
+| Number | Number | Subtract b from a                              |
+| String | String | Remove all b in a `("hello" -  "llo" -> "he")` |
+| List   | List   | Remove all b in a `([3, 5, 7] - [7] -> [3, 5])`|
 
 ### 3.3 Multiplication operator
 
-| a      | b      | Description                                   |
-| ------ | ------ | --------------------------------------------- |
-| Number | Number | Multiply two numbers                          |
-| String | Number | Repeat a b times ("he" * 3 -> "hehehe")       |
-| List   | Number | Repeat a b times ([0, 1] * 2 -> [0, 1, 0, 1]) |
+| a      | b      | Description                                    |
+| ------ | ------ | ---------------------------------------------- |
+| Number | Number | Multiply two numbers                           |
+| String | Number | Repeat a b times `("he" * 3 -> "hehehe")`      |
+| List   | Number | Repeat a b times `([0, 1] * 2 -> [0, 1, 0, 1])`|
 
 ### 3.4 Division operator
 
-| a      | b      | Description                                                         |
-| ------ | ------ | ------------------------------------------------------------------- |
-| Number | Number | Divide two numbers                                                  |
-| String | Number | Split a into b parts ("hello" / 3 -> ["he", "ll", "o"])             |
-| List   | Number | Split a into b parts ([0, 1, 2, 3, 4] / 3 -> [[0, 1], [2, 3], [4]]) |
+| a      | b      | Description                                                          |
+| ------ | ------ | -------------------------------------------------------------------- |
+| Number | Number | Divide two numbers                                                   |
+| String | Number | Split a into b parts `("hello" / 3 -> ["he", "ll", "o"])`            |
+| List   | Number | Split a into b parts `([0, 1, 2, 3, 4] / 3 -> [[0, 1], [2, 3], [4]])`|
 
 ### 3.5 `pow` operator ^
 
@@ -117,11 +127,11 @@ E.g `2 + 2`
 
 ### 3.6 Integer division //
 
-| a      | b      | Description                                                                   |
-| ------ | ------ | ----------------------------------------------------------------------------- |
-| Number | Number | Divide two numbers (a = 10, b = 4 -> result =/= 2,5 but result = 2)           |
-| String | Number | Split a into b parts with same size ("hello" / 3 -> ["he", "ll"])             |
-| List   | Number | Split a into b parts with same size ([0, 1, 2, 3, 4] / 3 -> [[0, 1], [2, 3]]) |
+| a      | b      | Description                                                                    |
+| ------ | ------ | ------------------------------------------------------------------------------ |
+| Number | Number | Divide two numbers (a = 10, b = 4 -> result =/= 2,5 but result = 2)            |
+| String | Number | Split a into b parts with same size `("hello" / 3 -> ["he", "ll"])`            |
+| List   | Number | Split a into b parts with same size `([0, 1, 2, 3, 4] / 3 -> [[0, 1], [2, 3]])`|
 
 ### 3.7 Comparison operators (<, >, <=, >=)
 
@@ -289,14 +299,105 @@ l1 = [1, "b", false, null, [1, 2]] # any values can be stored
 ## 7. Containers and their methods
 
 ### 7.1 Few words about container
-Container is a structure 
-_To be written_
+Container is a structure that holds key(string) = value pairs.
+```
+c = {} # declaring an empty container
+c = {a = "A",    # this is equal to "a" = "A"
+     "b" = "B"}  # this is equal to b = "B"
+c.d = "D"        # it wasn't defined yet, but you can define it on the way
+
+# Values can be accessed in multiple ways
+out(c.a + c.b)  # syntaxic sugar
+out(c.get("d")) # the o.g. way
+```
+
+### 7.2 Container methods
+| Syntax            | Description                                       |
+|-------------------|---------------------------------------------------|
+| set(key, value)   | Set key to value                                  |
+| values()          | Return a list contains all values                 |
+| get(key)          | Get value at key                                  |
+| remove(key)       | Remove value from container by key                |
+| contains(key)     | Check if value is present                         |
+| keys()            | Return a list contains all keys                   |
+| size()            | Returns size of container                         |
 
 ## 8. Metacontainers a.k.a. classes
-_To be written_
+If you are not familiar with OOP, I strongly recommend you to learn it.
+
+### 8.1 Syntax
+```
+class Letter {   # Definition of class. Keyword class can be replaced with metacontainer
+    string capital   # Declaring fields
+    string small
+    string type
+
+    # Constructor. In Quail we call it "object builder"
+    # Notice the 1st arg: "me". This is a link to the object.
+    # Like "self" in python and like "this" in C-likes.
+    object builder(me, capital, small, type) {
+        me.capital = capital
+        me.small = small
+        me.type = type
+        return me   # After building an object we should return it back.
+    }
+
+    method gettype(me) {   # This is a method. You can declare it with "func", "function" and "method" keywords.
+        return me.type
+    }
+
+    staticmethod a(me) {   # Declaring a static method
+        out(me)   # will print null, because when you call a static method it does not receive any link to object
+    }
+
+    override tostring(me) {   # Overriding default behaviour for built-in function tostring
+        return me.type + " " + me.capital
+    }
+}
+
+class Vowel like Letter {   # Inheritance from Letter. Everything will be transferred from the Letter class including overrides
+
+    object builder(me, capital, small) {
+        me.capital = capital
+        me.small = small
+        me.type = "Vowel"
+        return me
+    }
+
+}
+
+B = Letter("B", "b", "Consonant")   # Initialize object
+A = Vowel("A", "a")
+out(tostring(B))
+```
+
+### 8.2 Override list
+`>`, `<`, `>=`, `<=`, `==`, `!=`, `tostring`, `tonum`, `tobool`, `+`, `-`, `/`, `//`, `*`, `^`
+
+### 8.3 System types modification
+In Quail you can modify these types: `Number`, `Bool`, `String`, `List`, `Container`, `Null`
+And make them contain methods and fields you want.
+
+```
+Number.add = function (me, other) return me + other
+out(15.add(30))
+```
 
 ## 9. Libraries
-_To be written_
+
+### 9.1 Using libraries
+```
+use "random"   #  use or using
+out(random.toss())
+```
+
+### 9.2 Creating libraries
+This is how you create library:
+```
+# Here you initialize some functions
+
+return {yourLibMethodName = yourFunctionName}
+```
 
 ## 10. Built-ins
 
@@ -344,7 +445,35 @@ throw "error" # throws an error
 ```
 
 ## 13. Constructions
-_To be written_
 
+### 13.1 If
+`if` `condition` `statement`
+
+`if` `condition` `statement`
+`elseif` `condition` `statement`
+`...`
+
+`if` `condition` `statement`
+`else` `statement`
+
+`if` `condition` `statement`
+`elseif` `condition` `statement`
+`...`
+`else` `statement`
+
+### 13.2 Through
+`through` `range` `as` `variable` `statement`
+
+### 13.3 Every
+`every` `variable` `in` `list or string`
+
+### 13.4 While
+`while` `condition` `statement`
+
+### 13.5 Loop-Stop
+`loop` `statement` `stop when` `condition`
+
+### 13.6 Try-Catch
+`try` `statement` `catch as` `variable` `statement`
 
 # Th-th-th that's all folks!
