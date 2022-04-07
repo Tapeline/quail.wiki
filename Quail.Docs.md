@@ -1,14 +1,12 @@
 # Getting started with Quail
 
-```
--~=# Notice! #=~-
-This guide is created
-for somewhat expirienced
-programmers. If you barely
-don't know anything in
-programming, then you
-might want to see Quail.Book
-```
+> -~=# Notice! #=~-
+> This guide is created
+> for somewhat expirienced
+> programmers. If you barely
+> don't know anything in
+> programming, then you
+> might want to see Quail.Book
 
 ## 1. Types
 
