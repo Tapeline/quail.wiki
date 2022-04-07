@@ -1,6 +1,6 @@
 # Getting started with Quail
 
-> -~=# Notice! #=~-
+> -=# Notice! #=-
 > This guide is created
 > for somewhat expirienced
 > programmers. If you barely
