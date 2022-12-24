@@ -1,4 +1,4 @@
-# Getting started with Quail
+# Getting started with Quail (<= v1.0)
 
 > -=# Notice! #=-
 > This guide is created
