@@ -76,17 +76,17 @@ print((10 + 45) * 2 / 3)
 
 So, we have another new operation - division and it is denoted by `/` slash. Actually, there are more than 4 basic arithmetic operations. I've listed them below:
 
-| Operator | Operation | Example |
-| --- | --- | --- |
-| a `+` b | Sum `a` and `b` | `2 + 4 == 6` |
-| a `-` b | Subtract `b` from `a` | `3 - 5 == -2` |
-| a `*` b | Multiply `a` and `b` | `7 * 6 == 42` |
-| a `/` b | Divide `a` by `b` | `5 / 2 == 2.5` |
-| a `//` b | Divide `a` by `b` and make result an integer (floor) | `5 // 2 == 2` |
-| a `^` b | `a` in power of `b` | `6 ^ 2 == 36` |
-| a `%` b | Division remainder | `5 % 2 == 1` |
-| - `a` | Negative `a` | `-(2 + 3) == -5` |
-| a `^` 0.5 | Square root of `a` | `25 ^ 0.5 == 5` |
+| Operator  | Operation                                            | Example          |
+| --------- | ---------------------------------------------------- | ---------------- |
+| a `+` b   | Sum `a` and `b`                                      | `2 + 4 == 6`     |
+| a `-` b   | Subtract `b` from `a`                                | `3 - 5 == -2`    |
+| a `*` b   | Multiply `a` and `b`                                 | `7 * 6 == 42`    |
+| a `/` b   | Divide `a` by `b`                                    | `5 / 2 == 2.5`   |
+| a `//` b  | Divide `a` by `b` and make result an integer (floor) | `5 // 2 == 2`    |
+| a `^` b   | `a` in power of `b`                                  | `6 ^ 2 == 36`    |
+| a `%` b   | Division remainder                                   | `5 % 2 == 1`     |
+| - `a`     | Negative `a`                                         | `-(2 + 3) == -5` |
+| a `^` 0.5 | Square root of `a`                                   | `25 ^ 0.5 == 5`  |
 
 Pretty simple, isn't it?
 
@@ -151,7 +151,7 @@ And... This returns an error. Why? That's the reason: we are trying to add **str
 > 
 > Syntax: `string(value)`
 > 
-> Returns: A string containing text representation of `value`
+> Returns: A string containing text representation of `value` 
 
 Try to fix our snippet by yourself!
 
@@ -178,7 +178,7 @@ We'll come to strings later, but for now this knowledge is enough.
 
 Imagine that you should make a program that can calculate $\sqrt {{2 \pi R} \over {3}}$ for any $R$. End user 90% chance knows nothing in programming, so he cannot just take an editor, open your source code and modify the expression. What should you do then? The answer is - make your program capable of getting user input.
 
-At the moment we know only one function - `print`. It takes some value and puts into console. Now welcome its relative - `input`!
+At the moment we know only one function - `print`. It takes some value and puts into console. Now welcome its relative - `input`! 
 
 > `input` Function
 > 
@@ -201,7 +201,7 @@ The answer is:
 print("Answer is " + string(((2 * 3.1415 * input()) / 3) ^ 0.5))
 ```
 
-But, does it work? Let's test it. Unfortunately, no. And the reason here is similar to reason why snippet from **Chapter II** did not work. We are trying to **multiply a number by a string**. This is not possible, so Quail gives an error. And the solution is actually very similar to 2.1 solution. Just add a type conversion. But this time - **from string to number**.
+But, does it work? Let's test it. Unfortunately, no. And the reason here is similar to reason why snippet from **Chapter II** did not work. We are trying to **multiply a number by a string**. This is not possible, so Quail gives an error. And the solution is actually very similar to 2.1 solution. Just add a type conversion. But this time - **from string to number**. 
 
 > Type to number conversion
 > 
@@ -231,7 +231,7 @@ The final practice:
 
 > Practice 3.3:
 > 
-> Modify the 3.2 answer and make it display an input prompt `"R="`
+> Modify the 3.2 answer and make it display an input prompt `"R="` 
 > 
 > **Do not delete this program, we'll return to it later**
 
@@ -297,37 +297,37 @@ Let me introduce new data type - `boolean`. Boolean is a very simple type, it ca
 > 
 >                 If `value` is string then acceptable values are `"true"` or `"false"`
 > 
->                 If `value` is number then any value apart from `0` will be `true`, `0` will be `false`
+>                 If `value` is number then any value apart from `0` will be `true`, `0` will be  `false`
 > 
 > Can throw an error if `value` is not a boolean.
 
 Boolean operations:
 
-| Operator | Operation | Example |
-| --- | --- | --- |
-| a `and` b<br/>a `&&` b | Logic 'and' | `true and false == false`<br/>`true and true == true`<br/>`false and false == false` |
-| a `or` b<br/>a `\\| | ` b | Logic 'or' |
-| `!` a | Logic inversion | `!true == false`<br/>`!false == true` |
+| Operator               | Operation       | Example                                                                              |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------------ |
+| a `and` b<br/>a `&&` b | Logic 'and'     | `true and false == false`<br/>`true and true == true`<br/>`false and false == false` |
+| a `or` b<br/>a `\|     | ` b             | Logic 'or'                                                                           |
+| `!` a                  | Logic inversion | `!true == false`<br/>`!false == true`                                                |
 
 Also `or` is a bit special. If `a` and `b` operands are booleans, then it acts as logic 'or', but in other case, table below is applied:
 
-| a   | b   | a `or` b |
-| --- | --- | --- |
-| Not null | Not null | Returns `a` |
-| Null | Not null | Returns `b` |
-| Not null | Null | Returns `a` |
-| Null | Null | Returns `null` |
+| a        | b        | a `or` b       |
+| -------- | -------- | -------------- |
+| Not null | Not null | Returns `a`    |
+| Null     | Not null | Returns `b`    |
+| Not null | Null     | Returns `a`    |
+| Null     | Null     | Returns `null` |
 
 There are also available comparison operators:
 
-| Operator | Operation | Example |
-| --- | --- | --- |
-| a `>` b | `a` is greater than `b`? | `4 > 2 == true` |
-| a `<` b | `a` is less than `b`? | `4 < 2 == false` |
-| a `>=` b | `a` is greater than or equal to `b`? | `3 >= 3 == true` |
-| a `<=` b | `a` is less than or equal to `b`? | `5 <= 3 == false` |
-| a `==` b | `a` is equal to `b`? | `6 == 6 == true` |
-| a `!=` b | `a` is not equal to `b`? | `5 != 6 == true` |
+| Operator | Operation                            | Example           |
+| -------- | ------------------------------------ | ----------------- |
+| a `>` b  | `a` is greater than `b`?             | `4 > 2 == true`   |
+| a `<` b  | `a` is less than `b`?                | `4 < 2 == false`  |
+| a `>=` b | `a` is greater than or equal to `b`? | `3 >= 3 == true`  |
+| a `<=` b | `a` is less than or equal to `b`?    | `5 <= 3 == false` |
+| a `==` b | `a` is equal to `b`?                 | `6 == 6 == true`  |
+| a `!=` b | `a` is not equal to `b`?             | `5 != 6 == true`  |
 
 Now when you know a lot more about logic and comparison, get ready for practice.
 
@@ -336,11 +336,10 @@ Now when you know a lot more about logic and comparison, get ready for practice.
 > - Modify answer to 4.1 and make it ask not only radius, but also user's expectations about the value. Then, print message that says was user correct or not.
 >   
 >   *Tip: look how $R$ is inputted*
->   
+> 
 > - Also make it calculate just the circumference.
 >   
 >   *Tip: delete the `answer` variable, and convert to string only circumference*
->   
 > 
 > **Do not delete this program, we'll return to it later**
 
@@ -357,6 +356,111 @@ print("Did expectations met? " + string(expects == answer))
 
 ## Chapter VI: Branching
 
-At the moment we can input negative radius and that is a problem. But now we can check whether the value is positive (`x > 0`). Now let me introduce the first construction - `if`.
+At the moment we can input negative radius and that is a problem. But now we can check whether the value is positive (`x > 0`). And now let me introduce the first construction - `if`. 
 
 > `if` construction
+> 
+> Syntax: 
+> 
+> ```lua
+> if condition
+>     action_if_true
+> else
+>     action_if_false
+> ```
+> 
+> Else can be skipped:
+> 
+> ```lua
+> if condition
+>     action_if_true
+> ```
+> 
+> If condition is `true`, then code `action_if_true` will be done. Else if there is `else` construction, then code `action_if_falce` will be done. If there is no `else` and condition is not `true`, then nothing will happen, `if` will be just skipped.
+
+> Notice that `    ` space. This can be achieved through pressing `TAB` key.
+
+With this construction we can check something and make decisions. E.g.:
+
+```lua
+n = 432552
+guess = num(input("Enter your guess"))
+if n == guess
+    print("You've guessed the number!")
+else
+    print("Sorry. You are incorrect.")
+```
+
+This snippet provides us possibility to set some number and then make user guess it. If user is correct, then one message will be displayed, else other.
+
+> Practice 6.1
+> 
+> - Now modify the program, so that it will display an error if user's $R < 0$, else it will display $2{\pi}R$
+> 
+> - Also, remove guessing functionality
+> 
+> **Do not delete this program, we'll return to it later**
+
+And here comes the answer:
+
+```lua
+R = num(input("R="))
+pi = 3.1415
+C = 2 * pi * R
+if R < 0
+    print("R < 0!")
+else
+    print("Answer is " + string(C))
+```
+
+## Chapter VII: Statements and blocks
+
+## Chapter VIII: Through loop. While loop
+
+## Chapter IX: Functions
+
+## Chapter X: Lists. Indexing
+
+## Chapter XI: For loop. Range. Sublist
+
+## Chapter XII: Dictionaries. For loop unpacking
+
+## Chapter XIII: Introduction to OOP. Classes, objects
+
+## Chapter XIV: Inheritance
+
+## Chapter XV: Static accessor
+
+## Chapter XVI: System types' classes. Type customization
+
+## Chapter XVII: Exceptions
+
+## Chapter XVIII: Variable modifiers. Polymorphism
+
+## Chapter XIX: Using external libraries. Library `lang/random`
+
+## Chapter XX: Creating libraries
+
+## Chapter XXI: Events. Event handlers
+
+## Chapter XXII: Threading. Asynchronous code
+
+## Chapter XXIII: Preprocessor
+
+## Chapter XXIV: Variable references. Memory organization
+
+## Chapter XXV: Getting started with QML
+
+## Chapter XXVI: Using `lang/reflect`
+
+## Chapter XXVII: JavaAdapter. Using `lang/ji`
+
+## Chapter XXVIII: Making Quail embeds with Java
+
+## Chapter XXIX: Where to go further?
+
+## Appendix I: Syntax reference
+
+## Appendix II: Std library
+
+## Appendix III: Bundled libraries
