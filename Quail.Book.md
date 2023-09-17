@@ -91,7 +91,7 @@ So, we have another new operation - division and it is denoted by `/` slash. Act
 Pretty simple, isn't it?
 
 Another thing I want to cover in this chapter is negative and non-integer numbers.
-I think text descriptions here would be redundant, so I'll just write correct and incorrect ways of writing a number in Quail.****
+I think text descriptions here would be redundant, so I'll just write correct and incorrect ways of writing a number in Quail.
 
 **Correct:**
 
@@ -265,7 +265,7 @@ print(a * b + 45)
 
 > Practice 4.1
 > 
-> **Refactor** answer to 3.3. You should store input, $\pi$, whole circumference and stringified answer in three separate variables.
+> **Refactor** answer to 3.3. You should store input, $\pi$, whole circumference and stringified answer in four separate variables.
 > 
 > *Refactoring is the process of restructuring code, while not changing its original functionality. The goal of refactoring is to improve internal code by making many small changes without altering the code's external behavior*
 > 
@@ -306,7 +306,7 @@ Boolean operations:
 | Operator               | Operation       | Example                                                                              |
 | ---------------------- | --------------- | ------------------------------------------------------------------------------------ |
 | a `and` b<br/>a `&&` b | Logic 'and'     | `true and false == false`<br/>`true and true == true`<br/>`false and false == false` |
-| a `or` b<br/>a `\|     | ` b             | Logic 'or'                                                                           |
+| a `or` b<br/>a `\||` b | Logic 'or'      | `true or false == true`<br/>`true or true == true`<br/>`false or false == false`     |
 | `!` a                  | Logic inversion | `!true == false`<br/>`!false == true`                                                |
 
 Also `or` is a bit special. If `a` and `b` operands are booleans, then it acts as logic 'or', but in other case, table below is applied:
@@ -376,7 +376,7 @@ At the moment we can input negative radius and that is a problem. But now we can
 >     action_if_true
 > ```
 > 
-> If condition is `true`, then code `action_if_true` will be done. Else if there is `else` construction, then code `action_if_falce` will be done. If there is no `else` and condition is not `true`, then nothing will happen, `if` will be just skipped.
+> If condition is `true`, then code `action_if_true` will be done. Else if there is `else` construction, then code `action_if_false` will be done. If there is no `else` and condition is not `true`, then nothing will happen, `if` will be just skipped.
 
 > Notice that `    ` space. This can be achieved through pressing `TAB` key.
 
@@ -415,9 +415,314 @@ else
 
 ## Chapter VII: Statements and blocks
 
+Let's say we want to put more than one line into `if` construction. How we can do that? One could think about this kind of approach:
+
+```lua
+R = num(input("R="))
+if R < 0
+    print("R < 0!")
+    print("Try again")
+```
+
+But when we run that program, `Try again` is printed every time, even if `R >= 0`. That is because of how language sees your code.
+
+There is a basic concept, that's called **statement**. According to Wikipedia, 
+
+> **statement** is a syntactic unit of an imperative programming language that expresses some action to be carried out. A program written in such a language is formed by a sequence of one or more statements. A statement may have internal components (e.g. expressions)
+
+To put it simply, a statement can be equated to the line: one line - one statement.
+
+The `if` construction looks for **one** statement after condition and then considers the `if` section complete. To pack multiple statements to one we can use **blocks**.
+
+Block is a statement that contains an ordered collection of statements. When block is being executed, each statement in that block will be executed one-by-one from the first to the last. Blocks are usually denoted with curly braces, but in Quail there are other ways to denote blocks:
+
+```lua
+# The normal way
+if condition {
+    print("This is statement 1")
+    print("This is statement 2")
+    print("This is statement 3")
+}
+
+
+# The Lua way
+if condition then
+    print("This is statement 1")
+    print("This is statement 2")
+    print("This is statement 3")
+end
+
+
+# The Python way
+if condition:
+    print("This is statement 1")
+    print("This is statement 2")
+    print("This is statement 3")
+
+
+# Btw, you can wrap single or no statements whatsoever:
+if condition {}
+if condition {
+    print("This is the only statement")
+}
+```
+
+For simplicity, we will use curly-brace-denoted block throughout this whole tutorial.
+
+> Practice 7.1
+> 
+> - Modify your program to print "Try again!" after printing "R < 0!"
+> 
+> **Do not delete this program, we'll return to it later**
+
+The answer is:
+
+```lua
+R = num(input("R="))
+pi = 3.1415
+C = 2 * pi * R
+if R < 0 {
+    print("R < 0!")
+    print("R < 0!")
+} else
+    print("Answer is " + string(C))
+```
+
 ## Chapter VIII: Through loop. While loop
 
+Keep your circumference calculator and start a new program.
+
+Now we want to calculate a factorial of some inputted number.
+
+> *Factorial of $n$ is a product of all numbers from $1$ to $n$, including $n$. Often written as $n!$*
+> 
+> *Example: $4! = 1 \cdot 2 \cdot 3 \cdot 4$*
+
+How do we do that? Now loops will come in handy.
+
+**Loop** is a statement that is executed many times, while some condition is met.
+
+The simplest loop is **while**:
+
+> `while` construction
+> 
+> Syntax:
+> 
+> ```lua
+> while condition
+>     statement
+> ```
+> 
+> Executes `statement` repeatedly while `condition == true`
+
+So, how we should calculate the factorial? We can start from $1$, multiply by this number, increase it by $1$. Continue this while this number is less than or equal to $n$. You can try to write it yourself. *Tip: introduce 3 variables: `n`  for inputted number, `i`  for increasing number and `r`  for result*
+
+The answer is:
+
+```lua
+n = num(input())
+i = 1
+r = 1
+while i <= n {
+    r = r * i
+    i = i + 1
+}
+print(r)
+```
+
+This will give us the factorial. But is does look quite ugly, doesn't it? We can fix this using `through` loop:
+
+> `through` construction
+> 
+> Syntax:
+> 
+> ```lua
+> through start_number:end_number as iterator
+>     statement
+> ```
+> 
+> Behaviour:
+> 
+> Starts at `iterator = start_number` Executes `statement` and each time moves `iterator` by $1$. Continues while `iterator < end_number`.
+> 
+> Example:
+> 
+> ```lua
+> through 1:11 as i {
+>     print(i)
+> }
+> ```
+> 
+> Will output:
+> 
+> ```
+> 1
+> 2
+> 3
+> 4
+> 5
+> 6
+> 7
+> 8
+> 9
+> 10
+> ```
+> 
+> Note that 11 is not included. To include it, write `:+` instead of `:`:
+> 
+> ```lua
+> through 1:+11 as i {
+>     print(i)
+> }
+> ```
+> 
+> Will output:
+> 
+> ```
+> 1
+> 2
+> 3
+> 4
+> 5
+> 6
+> 7
+> 8
+> 9
+> 10
+> 11
+> ```
+
+Ready for another practice?
+
+> Practice 8.1
+> 
+> Rewrite previous factorial program using `through` instead of `while`
+> 
+> *Tip: do not forget to include $n$ in loop*
+> 
+> **Do not delete this program, we'll return to it later**
+
+The answer is:
+
+```lua
+n = num(input())
+r = 1
+through 1:+n as i
+    r = r * i
+print(r)
+```
+
+## Interchapter practice I:
+
+> Combine your circumference calculator and factorial calculator into one program
+> 
+> *Tip: first ask user for the action (factorial or circumference) then with `if` and `==` choose the right code.*
+> 
+> *Tip 2: you can combine `else` and `if` to make conditional else*
+> 
+> **Do not delete this program, we'll return to it later**
+
+The answer is:
+
+```lua
+action = input("Circumference (C) or Factorial (F)? ")
+if action == "C" {
+    R = num(input("R="))
+    pi = 3.1415
+    C = 2 * pi * R
+    if R < 0 {
+        print("R < 0!")
+        print("R < 0!")
+    } else
+        print("Answer is " + string(C))
+} else if action == "F" {
+    n = num(input())
+    r = 1
+    through 1:+n as i
+        r = r * i
+    print(r)
+}
+```
+
 ## Chapter IX: Functions
+
+Despite all your tries, code again looks quite messy. Let's see another instrument for making code clearer - a **function**.
+
+Function is a packaged sequence of program instructions that performs a specific task. This function can then be used in programs wherever that particular task should be performed.
+
+> `function` construction
+> 
+> Syntax:
+> 
+> ```lua
+> function function_name()
+>     statement
+> ```
+> 
+> or
+> 
+> ```lua
+> function function_name(function_argument1, function_arg2, ...)
+>     statement
+> ```
+
+We can **call a function** using its name and a pair of round braces:
+
+```lua
+function_name()
+```
+
+We can also **return a value from a function**:
+
+```lua
+function add(a, b) {
+    return a + b
+}
+
+c = add(5, 9)
+print(c)
+```
+
+Let's now split our code using functions. Yes, another practice!
+
+> Practice 9.1
+> 
+> Split your code into different functions - one for circumference, other for factorial
+> 
+> **Do not delete this program, we'll return to it later**
+
+The answer is:
+
+```lua
+function circumference() {
+    R = num(input("R="))
+    pi = 3.1415
+    C = 2 * pi * R
+    if R < 0 {
+        print("R < 0!")
+        print("R < 0!")
+    } else
+        print("Answer is " + string(C))
+}
+
+
+function factorial() {
+    n = num(input())
+    r = 1
+    through 1:+n as i
+        r = r * i
+    print(r)
+}
+
+
+action = input("Circumference (C) or Factorial (F)? ")
+if action == "C"
+    circumference()
+else if action == "F"
+    factorial()
+```
+
+The code is much more understandable now!
 
 ## Chapter X: Lists. Indexing
 
@@ -425,42 +730,46 @@ else
 
 ## Chapter XII: Dictionaries. For loop unpacking
 
-## Chapter XIII: Introduction to OOP. Classes, objects
+## Chapter XIII: Generators
 
-## Chapter XIV: Inheritance
+## Chapter XIV: Introduction to OOP. Classes, objects
 
-## Chapter XV: Static accessor
+## Chapter XV: Inheritance
 
-## Chapter XVI: System types' classes. Type customization
+## Chapter XVI: Static accessor
 
-## Chapter XVII: Exceptions
+## Chapter XVII: System types' classes. Type customization
 
-## Chapter XVIII: Variable modifiers. Polymorphism
+## Chapter XVIII: Exceptions
 
-## Chapter XIX: Using external libraries. Library `lang/random`
+## Chapter XIX: Variable modifiers. Polymorphism
 
-## Chapter XX: Creating libraries
+## Chapter XX: Annotations and decorators
 
-## Chapter XXI: Events. Event handlers
+## Chapter XXI: Using external libraries. Library `lang/random`
 
-## Chapter XXII: Threading. Asynchronous code
+## Chapter XXII: Creating libraries
 
-## Chapter XXIII: Preprocessor
+## Chapter XXIII: Events. Event handlers
 
-## Chapter XXIV: Variable references. Memory organization
+## Chapter XXIV: Threading. Asynchronous code
 
-## Chapter XXV: Getting started with QML
+## Chapter XXV: Preprocessor
 
-## Chapter XXVI: Using `lang/reflect`
+## Chapter XXVI: Variable references. Memory organization
 
-## Chapter XXVII: JavaAdapter. Using `lang/ji`
+## Chapter XXVII: Getting started with QML
 
-## Chapter XXVIII: Making Quail embeds with Java
+## Chapter XXVIII: Using `lang/reflect`
 
-## Chapter XXIX: Where to go further?
+## Chapter XXIX: Using `lang/ji`
 
-## Appendix I: Syntax reference
+## Chapter XXX: Where to go further?
 
-## Appendix II: Std library
+**Congratulations!**
 
-## Appendix III: Bundled libraries
+You have made it, you've read all the Getting Started's 30+ chapters. Now you can consider yourself a pro in Quail programming.
+
+If you want to know more about Quail, then you can proceed reading the Quail Specification
+
+Thank you for using Quail!
