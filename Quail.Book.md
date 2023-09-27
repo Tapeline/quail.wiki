@@ -306,7 +306,7 @@ Boolean operations:
 | Operator               | Operation       | Example                                                                              |
 | ---------------------- | --------------- | ------------------------------------------------------------------------------------ |
 | a `and` b<br/>a `&&` b | Logic 'and'     | `true and false == false`<br/>`true and true == true`<br/>`false and false == false` |
-| a `or` b<br/>a `\||` b | Logic 'or'      | `true or false == true`<br/>`true or true == true`<br/>`false or false == false`     |
+| a `or` b<br/>a `\|     | ` b             | Logic 'or'                                                                           |
 | `!` a                  | Logic inversion | `!true == false`<br/>`!false == true`                                                |
 
 Also `or` is a bit special. If `a` and `b` operands are booleans, then it acts as logic 'or', but in other case, table below is applied:
@@ -726,9 +726,308 @@ The code is much more understandable now!
 
 ## Chapter X: Lists. Indexing
 
+Let's now say we want to calculate average of some collection of numbers. We can do it easily with 2 numbers:
+
+```lua
+a = num(input())
+b = num(input())
+print((a + b) / 2)
+```
+
+We can easily do it with 3 and 4 numbers, but when it comes to big sequences, e.g. 100 or 200 it becomes pretty difficult. And more than that, what if we want to calculate average of sequence of unknown size? **List** will come in handy. 
+
+**List** is an ordered collection of different elements, with varying size. You can add, remove, insert, access elements and do much more with them.
+
+> Defining an empty list `l = []`
+> 
+> Defining a list: `l = [1, 3, 5, 7]`
+> 
+> Adding element to list `l.add(9)` => `[1, 3, 5, 7, 9]`
+> 
+> Removing element from list `l.remove(1)` => `[3, 5, 7, 9]`
+> 
+> Accessing element in list `l[0]` => `3`. Note that in programming we count from zero, so `l[0] - first element`
+> 
+> Size of list `l.size()` => `4`
+
+So, how do we input a varying-long sequence of numbers?
+
+```lua
+strings = input().split(" ")
+numbers = []
+through 0:strings.size() as i {
+    numbers.add(num(strings[i]))
+}
+```
+
+Let's explain every line:
+
+1. We input a string and split it using space as separator
+   
+   > string.split(delimiter)
+   > 
+   > Splits string into parts using provided delimiter. Returns list of strings
+
+2. We create an empty list, where we will put our numbers
+
+3. Loop through 0 to size of string list, store in `i`
+
+4. For each index, get string with corresponding index in `strings` list, convert it to a number and add it into `numbers` list
+
+As a result, we get list `numbers` that contains all numbers, that user has inputted in the following format: `1 3 5 7 9`
+
+> Practice 10.1
+> 
+> Make a new program that calculates average of all numbers inputted by user. Use code provided above.
+> 
+> *Tip: $avg(x_1, x_2,...,x_n) = {1 \over n } \cdot (x_1 + x_2 + ... + x_n)$*
+> 
+> **Do not delete this program, we'll return to it later**
+
+Answer to 10.1:
+
+```lua
+strings = input().split(" ")
+numbers = []
+through 0:strings.size() as i {
+    numbers.add(num(strings[i]))
+}
+
+sum = 0
+through 0:numbers.size() as i {
+    sum = sum + numbers[i]
+}
+
+print(sum / numbers.size())
+```
+
 ## Chapter XI: For loop. Range. Sublist
 
+Now, when we introduced lists, time has come for **range**, **sublist** and **for loop**.
+
+Let's start with range: **Range** is a sequence of numbers from $n$ to $m$ (not including $m$ if denoted with `:`, included when denoted with `:+`), where each one differs from its neighbours by $k$. To say more correctly - range is an arithmetic progression. Syntax is: `n:m`, `n:m:k`, `n:+m`, `n:+m:k`.
+
+Examples: 
+
+- `0:5` = `[0, 1, 2, 3, 4]`
+
+- `0:+5` = `[0, 1, 2, 3, 4, 5]`
+
+- `3:0` = `[3, 2, 1]`
+
+- `0:10:2` = `[0, 2, 4, 6, 8]`
+
+Range immediatly creates a list, when it is being executed.
+
+Moving forward to sublists: **Sublist** is a list that has been created from a certain part of other list, starting from index $n$ to $m$ (not including $m$ if denoted with `:`, included when denoted with `:+`) with a certain step $k$. Syntax is similar to range.
+
+Examples:
+
+Assume `l = ["a", "b", "c", "d", "e", "f"]`
+
+- `l[0:2]` = `["a", "b"]`
+
+- `l[0:+2]` = `["a", "b", "c"]`
+
+- `l[0:+4:2]` = `["a", "c", "e"]`
+
+There are a few tricks with sublists:
+
+- `l[:2]` = `["a", "b"]`
+  `l[:n]` - from start to $n$
+
+- `l[4:]` = `["e", "f"]`
+  `l[n:]` - from $n$ to end
+
+- `l[::-1]` = `["f", "e", "d", "c", "b", "a"]`
+  Basically, it says: from start to end, every element with step -1 (backwards), so it reverses the list
+
+Let's move to **for list**:
+
+> `for` construction
+> 
+> Syntax:
+> 
+> ```lua
+> for iterator in collection
+>     statement
+> ```
+> 
+> Behaviour:
+> 
+> Start at first element in `collection`. `iterator` is the current element. Walks through all elements in collection, keeping original order.
+> 
+> Example:
+> 
+> ```lua
+> for n in 0:5 {
+>     print(n)
+> }
+> ```
+> 
+> Will output:
+> 
+> ```
+> 0
+> 1
+> 2
+> 3
+> 4
+> ```
+> 
+> Strings are also supported
+> 
+> ```lua
+> for character in "abc" {
+>     print(character)
+> }
+> ```
+> 
+> Will output:
+> 
+> ```
+> a
+> b
+> c
+> ```
+
+> Practice 11.1
+> 
+> Refactor 10.1 using for loop
+> 
+> **Do not delete this program, we'll return to it later**
+
+Answer to 11.1:
+
+```lua
+strings = input().split(" ")
+numbers = []
+for s in strings {
+    numbers.add(num(s))
+}
+
+sum = 0
+for n in numbers {
+    sum = sum + n
+}
+
+print(sum / numbers.size())
+```
+
+#### Chapter XI Appendix I: List manipulation
+
+
+
 ## Chapter XII: Dictionaries. For loop unpacking
+
+Let's take a break from maths, and do something else. So, what if your calculator needs to be able to display error messages in different languages? The easiest way to do it is a **dictionary**.
+
+**Dictionary** is an _unordered_ key-value structure. Each unique key corresponds to certain value. Syntax is: `{key=value, key=value, key=value}`. You can put items into dictionary, access them, etc. Examples:
+
+Assume `d = {"one" = 1, "two" = 2, "three" = 3}`
+
+- `d["one"]` = `1`
+
+- `d["ten"]` = `null` (that key is not present, so it's null)
+
+- `d["ten"] = 10`
+
+- `d["ten"]` = `10` (now we set "ten" -> 10)
+
+- `d.keys()` = `["one", "two", "three", "ten"]` (not necessarily in that order)
+
+- `d.values()` = `[1, 2, 3, 10]` (not necessarily in that order)
+
+- `d.pairs()` = `[["one", 1], ["two", 2], ["three", 3], ["ten", 10]]` (not necessarily in that order)
+
+- `d.size()` = `4` (number of key=value pairs)
+
+Notice, that dictionaries, unlike lists and strings, do not have strict order, therefore there are no indexes. Dictionaries can only be iterated by keys:
+
+```lua
+for key in d.keys() {
+    print(d[key])
+}
+```
+
+Also you should note, that all keys in Quail must be strings.
+
+Let's return to our **for loop**. It has a secret ability: it can iterate more that one iterator at once. Basically it works like that: let's say we have a loop `for a, b in l { ... }`. The loop will one-by-one go through elements of `l` and try to unpack them. If element is a list and its size is equal to iterator count, then each sub-element of that element will be mapped to its iterator. In any other case, there will be an error. Example:
+
+```lua
+d = {"a" = 1, "b" = 2, "c" = 3}
+for key, value in d.pairs() {
+    print(key)
+    print(value)
+    print("---")
+}
+```
+
+Will output: (not necessarily in that order)
+
+```
+a
+1
+---
+b
+2
+---
+c
+3
+---
+```
+
+Let's return to our translator problem, here is the solution:
+
+```lua
+lang = {
+    "en" = {
+        "picked_language" = "Language picked",
+        "farewell" = "Bye!"
+    },
+    "de" = {
+        "picked_language" = "Sprache ausgewählt",
+        "farewell" = "Tschuss!"
+    }
+}
+
+userLang = input("Choose your language: ")
+print(lang[userLang]["picked_language"])
+print(lang[userLang]["farewell"])
+```
+
+We are storing dictionaries of different translations under their language keys, then letting user select language, then selecting suitable message dictionary and accessing messages from it.
+
+> Practice 12.1
+> 
+> Modify the input line in program above to display all possible languages
+> 
+> *Tip: use keys() method*
+
+Answer to 12.1:
+
+```lua
+lang = {
+    "en" = {
+        "picked_language" = "Language picked",
+        "farewell" = "Bye!"
+    },
+    "de" = {
+        "picked_language" = "Sprache ausgewählt",
+        "farewell" = "Tschuss!"
+    }
+}
+
+print("Available languages:")
+for language in lang.keys() {
+    print(language)
+}
+userLang = input("Choose your language: ")
+print(lang[userLang]["picked_language"])
+print(lang[userLang]["farewell"])
+```
+
+#### Chapter XII Appendix I: Dict manipulation
 
 ## Chapter XIII: Generators
 
@@ -770,6 +1069,8 @@ The code is much more understandable now!
 
 You have made it, you've read all the Getting Started's 30+ chapters. Now you can consider yourself a pro in Quail programming.
 
-If you want to know more about Quail, then you can proceed reading the Quail Specification
+Now I recommend you save **Quail Core Docs** as a bookmark and look through it to learn about different built-in functions, classes and methods.
+
+If you want to know even more about Quail, then you can proceed reading the **Quail Specification**
 
 Thank you for using Quail!
