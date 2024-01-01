@@ -801,6 +801,23 @@ through 0:numbers.size() as i {
 print(sum / numbers.size())
 ```
 
+#### Chapter XI Appendix I: List manipulation
+
+List operations:
+
+| Left | Operator             | Right  | Operation                                            | Example                                                                                 |
+| ---- | -------------------- | ------ | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| List | `+`                  | List   | Concatenate (add) two lists                          | `[1, 2] + [3, 4] == [1, 2, 3, 4]`                                                       |
+| List | `*`                  | Number | Multiply list                                        | `[1, 2] * 2 == [1, 2, 1, 2]`                                                            |
+| List | `/`                  | Number | Divide list                                          | `[1, 2, 3, 4] / 2 = [[1, 2], [3, 4]]`<br/>`[1, 2, 3, 4, 5] / 3 = [[1, 2], [3, 4], [5]]` |
+| List | `//`                 | Number | Divide list into equal parts and throw off remainder | `[1, 2, 3, 4] // 2 = [[1, 2], [3, 4]]`<br/>`[1, 2, 3, 4, 5] // 3 = [[1], [2], [3]]`     |
+| List | `>>`                 | Number | Barrel-shift all values to right by certain number   | `[1, 2, 3] >> 1 == [3, 1, 2]`                                                           |
+| List | `<<`                 | Number | Barrel-shift all values to left by certain number    | `[1, 2, 3] << 1 == [2, 3, 1]`                                                           |
+| List | `<`, `>`, `>=`, `<=` | List   | Compare two lists by size                            | `[1, 2] > [1] == true`                                                                  |
+| List | `==`, `!=`           | List   | Compare each element in list using `==`              | `[1, 2] == [1, 2]` -> `true`List methods:                                               |
+
+List methods: See Quail Core Docs on List
+
 ## Chapter XI: For loop. Range. Sublist
 
 Now, when we introduced lists, time has come for **range**, **sublist** and **for loop**.
@@ -841,6 +858,8 @@ There are a few tricks with sublists:
 
 - `l[::-1]` = `["f", "e", "d", "c", "b", "a"]`
   Basically, it says: from start to end, every element with step -1 (backwards), so it reverses the list
+
+> A little tip: you can use this syntax on strings too
 
 Let's move to **for list**:
 
@@ -913,10 +932,6 @@ for n in numbers {
 
 print(sum / numbers.size())
 ```
-
-#### Chapter XI Appendix I: List manipulation
-
-
 
 ## Chapter XII: Dictionaries. For loop unpacking
 
@@ -1029,45 +1044,849 @@ print(lang[userLang]["farewell"])
 
 #### Chapter XII Appendix I: Dict manipulation
 
-## Chapter XIII: Generators
+Dict operators:
+
+| Left | Operator   | Right | Operation                                       | Example                                                                                                        |
+| ---- | ---------- | ----- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Dict | `==`, `!=` | Dict  | Compare each key-valuie pair in dict using `==` | `{"a" = 1, "b" = 2} == {"a" = 1, "b" = 2}` -> `true`<br/>`{"a" = 1, "b" = 2} == {"a" = 1, "c" = 2}` -> `false` |
+
+Dict methods: See Quail Core Docs on Dict
+
+## Chapter XIII: Generators. Map, sum function. Anonymous functions
+
+**It turns out that this chapter is quite confusing and chaotic, please try to understand it)**
+
+Let's return to our code from 11.1. We can simplify it further using **list generators**. **List generator** is an expression that is repeatedly evaluated in some loop and in the end returns a list. Basically, it's a for or through loop with `list.add` in it. Let's take a closer look at some examples:
+
+- `[i through 0:5 as i]` -> `[0, 1, 2, 3, 4]`
+  Each iteration, element `i` is evaluated (which corresponds to currently iterating number) and added into list.
+
+- `[i through 0:5 as i if i % 2 == 0]` -> `[0, 2, 4]`
+  Same as above, but it contains a condition: if condition is true, element is added, else - skipped.
+
+- `[character for character in "abc"]` -> `["a", "b", "c"]`
+  Same as through, but this time - it uses for
+
+Now we can transform this:
+
+```lua
+strings = input().split(" ")
+numbers = []
+for s in strings {
+    numbers.add(num(s))
+}
+```
+
+To this:
+
+```lua
+numbers = [num(s) for s in input().split(" ")]
+```
+
+Dictionary generators also are available:
+
+Assume `l = "abc"`
+
+- `{l[i] = i for i in 0:l.size()}` -> `{"a" = 0, "b" = 1, "c" = 2}`
+
+Nonetheless, we can simplify this number convertor further, using `map` function:
+
+> `map(func action, list collection)` function
+> 
+> Behaviour: applies function `action` for each element in `collection`.
+> 
+> Example:
+> 
+> `function f(x) return x^2` `map(f, [1, 2, 3])`
+> Returns `[f(1), f(2), f(3)]` = `[1, 4, 9]`
+
+So, we can just write this:
+
+```lua
+numbers = map((x) -> return num(x), input().split(" "))
+```
+
+But, what's that `(x) -> return num(x)` thing out there? This is called anonymous function. It's like a regular function, but it doesn't have a name, so it's not polluting your namespace. Anonymous functions (also called lambdas) are useful when you need to pass some action as a parameter. The syntax for lambda is: `(arg1, arg2, ...) -> statement` or `function (arg1, arg2, ...) statement`. 
+
+You can place lambdas in variables to achieve same thing you could do with regular function definitions. E.g. these two snippets are doing the same thing:
+
+```lua
+function sqrt(x) {
+    if x < 0 return -1
+    return x^0.5
+}
+```
+
+```lua
+sqrt = (x) -> {
+    if x < 0 return -1
+    return x^0.5
+}
+```
+
+All these things are essentials for the so-called **functional programming**, which is very effective when you are dealing with data handling. Let's learn another function for this paradigm - the  `sum` function:
+
+> `sum(list collection)` function
+> 
+> Returns sum of all numbers in given collection
+> 
+> Example:
+> 
+> `sum([1, 2, 3])` = `6`
+
+Let's now modify our average value calculator using all tools we've learned:
+
+```lua
+numbers = map((x) -> return num(x), input().split(" "))
+print(sum(numbers) / numbers.size())
+```
+
+As you can see, it's much more clear and smaller than than our imperative implementation:
+
+```lua
+strings = input().split(" ")
+numbers = []
+for s in strings {
+    numbers.add(num(s))
+}
+
+sum = 0
+for n in numbers {
+    sum = sum + n
+}
+
+print(sum / numbers.size())
+```
+
+You can clearly see the advantage of functional programming when handling data.
+
+*P.S.: If you've understood this chapter - congrats, it's one of the most confusing and difficult chapters here (in my opinion)*
+
+## Interchapter practice II
+
+> Uh oh, that's a heavy task.
+> 
+> 1. Combine factorial calculator, circumference calculator and average calculator
+> 
+> 2. Extend average calculator - it should also display min and max number
+> 
+> 3. Implement different parts of calculator with functions
+> 
+> *Tip: to calculate min and max, you can use `min` and `max` functions. They work like `sum`. More info about this in [Quail Core Docs on min, max](https://quail-language.github.io/docs/core/#min)*
+> 
+> **Do not delete this program, we'll return to it later**
+
+The answer is:
+
+```lua
+function circumference() {
+    R = num(input("R="))
+    pi = 3.1415
+    C = 2 * pi * R
+    if R < 0
+        print("R < 0!")
+    else
+        print("C=" + string(C))
+}
+
+
+function factorial() {
+    n = num(input())
+    r = 1
+    through 1:+n as i
+        r = r * i
+    print(string(n) + "!=" + string(r))
+}
+
+
+function averageMinMax() {
+    numbers = map((x) -> return num(x), input().split(" "))
+    print("Average" + string(sum(numbers) / numbers.size()))
+}
+
+print("Available actions:")
+print("Circumference    C")
+print("Factorial        F")
+print("Avg,min,max      A")
+
+action = input("Action? ")
+if action == "C"
+    circumference()
+else if action == "F"
+    factorial()
+else if action == "A"
+    averageMinMax()
+```
 
 ## Chapter XIV: Introduction to OOP. Classes, objects
 
+Okay, let's now move to some theory. We are going to talk about **object-oriented programming**. Let's define some concepts:
+
+**Object** is a packaged collection of variables (fields) and functions (methods). Usually object is a derivative of some *class*.
+
+**Class** is a template for creating objects. It defines fields and methods for its objects.
+
+**Constructor** is a method that created an object from some class (this process is also called *instantination* or in Quail - derivation).
+
+Let's now get some examples from our world. You can think of an object as a building. It <u>has </u>various parameters, methods to open/close entrance, etc. In this case you can think of a class as it's a blueprint for that building - it <u>defines </u>its parameters and different functions. Constructor is basically the construction team. It creates a new building based on some blueprint you give to them. I hope everything is more clear now and we can proceed on looking at syntax.
+
+Defining a class:
+
+```python
+class Building {}
+```
+
+Adding fields:
+
+```python
+class Building {
+    width = 0
+    length = 0
+    height = 0
+}
+```
+
+Adding methods:
+
+```javascript
+class Building {
+    width = 0
+    length = 0
+    height = 0
+
+    function outerArea(this) {
+        return this.width * this.length
+    }
+}
+```
+
+Adding constructor:
+
+```ts
+class Building {
+    width = 0
+    length = 0
+    height = 0
+
+    constructor (this, width, length, height) {
+        this.width = width
+        this.length = length
+        this.height = height
+    }
+
+    function outerArea(this) {
+        return this.width * this.length
+    }
+}
+```
+
+Instantinating: (create new building with parameters 3, 4, 5 - passed to constructor)
+
+```ts
+building = Building(3, 4, 5)
+```
+
+Accessing fields:
+
+```ts
+print(building.width)
+```
+
+Calling methods:
+
+```ts
+print(building.outerArea())
+```
+
+We need to stop here a little. Note how `outerArea`, `constructor` have this wierd first argument called `this` and note how we pass 1 argument less than needed? (3 args to constructor instead of 4, 0 args to `outerArea` instead of 1). This magic argument allows methods to access the object that they belong to. When you call some method on an object, Quail will automatically understand that this is an object and it will automatically insert *the object as the first argument*, moving all arguments to the right. So `building.outerArea()` will actually be `building.outerArea(building)`. This mechanism allows us to access fields of an object inside its method or call other methods. **Please note**, that if you save method of an object somewhere else and call it as a function, Quail won't prepend object reference to arguments, so:
+
+```py
+f = building.outerArea  # Save building.outerArea method into f
+f()                     # Won't work
+f(building)             # This is what you need to do
+```
+
+> Practice 14.1
+> 
+> Create a `Rect` class that resembles a rectangle. It should have fields for width, height, and a method for calculating its area.
+> 
+> Then, make user be able to input width and height and see the area of inputted rectangle.
+
+Answer to 14.1:
+
+```ts
+class Rect {
+    w = 0
+    h = 0
+
+    constructor (this, w, h) {
+        this.w = w
+        this.h = h
+    }
+
+    function area(this) {
+        return this.w * this.h
+    }
+}
+
+
+w = num(input("w="))
+h = num(input("h="))
+rect = Rect(w, h)
+print(rect.area())
+```
+
 ## Chapter XV: Inheritance
 
-## Chapter XVI: Static accessor
+Classes can inherit from one another. You can thing of it as creating a new blueprint based on other blueprint. Methods and fields from parent class will remain unless overridden. Inheritance looks like this:
 
-## Chapter XVII: System types' classes. Type customization
+```ts
+class Letter {
+    capital = ""
+    small = ""
+    type = ""
+
+    constructor (this, type, capital, small) {
+        this.type = type
+        this.capital = capital
+        this.small = small
+    }
+}
+
+class Vowel like Letter {
+    type = "vowel"
+
+    constructor (this, capital, small) {
+        Letter._constructor(this, "vowel", capital, small)
+    }
+}
+```
+
+Here, class `Vowel` inherits from class `Letter`, gaining (implicitly) all `Letter`'s fields and overriding the constructor. Note how we call a function with underscore from class? Yes, we can access all methods from class, and even call them, but you will need to manually pass `this`. E.g. `Rect.area(rect)` == `rect.area()`. Constructor is saved as a function with name `_constructor`. So we are basically calling defined in `Letter` constructor, but we are substituting `type` with our predefined "vowel" value.
+
+Another useful thing - `instanceof` check. You can check whether or not an object is an  instance of some class: 
+
+Assume: `a = Vowel("A", "a")`, `b = Letter("consonant", "B", "b")`
+
+- `a instanceof Vowel` -> `true` - `a` is an instance of class `Vowel`
+
+- `b instanceof Letter` -> `true` - `b` is an instance of class `Letter`
+
+- `a instanceof Letter` -> `true` - `a` is an instance of class `Vowel` which is a child of class `Letter`
+
+- `b instanceof Vowel` -> `false` - `b` is not an instance of class `Vowel` and `b`'s class is not a child of `Vowel` class
+
+## Chapter XVI: Static fields and methods
+
+Methods and fields can be static. This means that they are not bound to some specific object, but they are common for the whole class. You can declare static fields and methods by using `static` modifier:
+
+```ts
+class AClass {
+    static someStaticField = 23412
+
+    static function f() {
+        ...
+    }
+}
+```
+
+Static functions do not receive `this` argument, because they do not belong to some object. You can access statics like this:
+
+```lua
+print(AClass.someStaticField)
+print(AClass.f())
+```
+
+You can even access statics using an object:
+
+```lua
+anObject = AClass()
+print(anObject.someStaticField)
+print(anObject.f())
+```
+
+The rest of their behaviour is similar to usual fields and methods
+
+## Chapter XVII: Dynamic class changing. System types' classes. Type customization. Underscore methods
+
+So here is another concept - you can add functionality to your class even after it is defined. Consider `Rect` class from Chapter XIV:
+
+```ts
+class Rect {
+    w = 0
+    h = 0
+
+    constructor (this, w, h) {
+        this.w = w
+        this.h = h
+    }
+
+    function area(this) {
+        return this.w * this.h
+    }
+}
+```
+
+What if you suddenly want to add a `perimeter()` function to it? You can do it just by setting a field with target name to an anonymous function with target functionality:
+
+```ts
+Rect.perimeter = (this) -> { return (this.w + this.h) * 2 }
+```
+
+And there you have it. Of course, it's better to setup all functionality at once in class. And moreover I should say that you shouldn't use this construction unless absolutely necessary. But when can it be absolutely necessary? We'll talk about it in a little while. For now, let's learn about other concept:
+
+**Everything in Quail is an object**
+
+This means that everything in Quail has its own class? Yes, it does. We have `Number`, `String`, `Bool`, `List`, `Dict` and `Object` classes. Moreover, we have a `Null` class which represents the `null` value. You can do some `instanceof` experiments to see which value belongs to which class. But let's think about this for a moment: if everything in Quail is an object and thus has its class and we can dynamically add functionality to classes even after definition, doesn't this mean that we can add something to default Quail classes? And yes, it does. And this is the *absolutely necessary case*: you absolutely need to add something to a class, which *declaration is not accessible*. Let's see how we can do that:
+
+```ts
+Number.hello = "Hello!"
+a = 3
+print(a.hello)
+```
+
+And the magic happens! Furthermore, we can access a field just out of number:
+
+```ts
+Number.hello = "Hello!"
+print(3.hello)
+```
+
+Actually, just out of any value:
+
+```ts
+Bool.promise = "I will call you later!"
+print(false.promise)
+```
+
+We can do that even with Null:
+
+```ts
+Null.a = "A"
+print(null.a)
+```
+
+Isn't it cool? We can even do some methods:
+
+```ts
+Number.add = (this, other) -> {
+    return this + other
+}
+print(17.add(4))
+```
+
+```ts
+Bool.inverse = (this) -> {
+    return !this
+}
+print(false.inverse())
+```
+
+And the last concept I want to talk about is *underscore methods*. An underscore method is an utility method which helps Quail know what to do. For example: if I was to execute an addition on two objects, if addition was supported on these types (eg. Number + Number or String + String) it will be executed normally. But if that is not the case (eg. String ^ List) Quail will search for a specific method, in this case for `_add` method. If one will be found, operation will be delegated to it. If not, an UnsupportedOperationException will be raised (we'll talk about exceptions in next chapter). This way we can create custom operations. E.g. we can reverse a string using `-`:
+
+```ts
+String._neg = (this) -> {
+    return this[::-1]
+}
+print(-"Hello")
+```
+
+The full table of operator and their corresponding methods is in the Quail Specification Chapter 6.
 
 ## Chapter XVIII: Exceptions
 
-## Chapter XIX: Variable modifiers. Polymorphism
+Imagine that something in your program has gone wrong. It can be anything - computer is out of memory, invalid data inputted, website in unaccessible, etc. How do you report such events? Maybe you can just print the error message. But what if you want to immediatly stop execution of current function, when an error occurrs? Exceptions will come in handy.
+
+An exception is an object, which carries data about the error, but most importantly it can be *thrown*. When you *throw* an exception (sometimes this process can be called *raising an exception*) it blasts through the code and stops the execution. An exception can be *catched*. If so, it will stop and execution will continue. Let's see an example:
+
+```ts
+print("Here it comes...")
+throw Exception("Here I am!")
+print("This will never be executed")
+```
+
+First line will be executed then on the second line exception will be created and thrown, thus stopping the flow and 3rd line will never be reached.
+
+We can catch it:
+
+```ts
+try {
+    print("Here it comes...")
+    throw Exception("Here I am!")
+    print("This will never be executed")
+} catch {
+    print("Caught!")
+}
+```
+
+If come exception will occurr in `try`-block, it will be catched and passed into `catch`-block. We can receive it there:
+
+```ts
+try {
+    print("Here it comes...")
+    throw Exception("Here I am!")
+    print("This will never be executed")
+} catch as e {
+    print("Caught! Message: " + e.message)
+}
+```
+
+We can filter exceptions. Let's create our own exception first:
+
+```ts
+class MyException like Exception {
+    constructor (this) {
+        this.message = "I'm a custom exception"
+    }
+}
+
+
+try {
+    print("Here it comes...")
+    throw MyException()
+    print("This will never be executed")
+} catch MyException as e {
+    print("Caught! Message: " + e.message)
+}
+
+
+try {
+    print("Here it comes...")
+    throw Exception("Here I am!")
+    print("This will never be executed")
+} catch MyException as e {
+    print("Caught! Message: " + e.message)
+}
+```
+
+First try-block will be executed: print done, exception thrown. Then catch-block will be checked - it seeks for `MyException` - thrown exception is an instance of `MyException`, thus it's caught. In the second try-block we throw other exception, thus catch-block will not be executed and exception will not be caught.
+
+Also, keep in mind that exceptions will blast through functions:
+
+```ts
+function haltAndCatchFire() {
+    throw Exception("AAAAH!")
+}
+
+function callHalt() {
+    haltAndCatchFire()
+    print("This will never be executed")
+}
+
+print("Here it comes...")
+callHalt()
+print("This will never be executed")
+```
+
+Here: print done, callHalt being called, haltAndCatchFire being called, exception thrown, haltAndCatchFire interrupted and stopped and its caller - callHalt also interrupted and stopped, exception reaches main section and stops the code.
+
+> Practice 18.1
+> 
+> Modify our calculator (from Interchapter Practice 2) so it throws an exception when $R < 0$
+> 
+> **Do not delete this program, we'll return to it later.**
+
+Answer to 18.1 (only modifications are included):
+
+```lua
+function circumference() {
+    R = num(input("R="))
+    pi = 3.1415
+    C = 2 * pi * R
+    if R < 0
+        throw Exception("R < 0")
+    else
+        print("C=" + string(C))
+}
+
+...
+```
+
+## Chapter XIX: Variable modifiers. Method overloading
+
+Another simple, yet useful concept: variable modifiers. Imagine a situation where you for example only want numbers passed into your function? How would you control that? Of course you can do:
+
+```ts
+function squared(n) {
+    if not (n instanceof Number)
+        throw Exception("Only numbers accepted!")
+    return n^2
+}
+```
+
+But that is bulky. Luckily Quail has a solution for you - variable modifier. It can be put before variable names (not before fields!) when you declare them or before argument names in functions. In both cases modifiers apply some restrictions to them. If we use modifiers in previous code, we get:
+
+```ts
+function squared(num n) {
+    return n^2    
+}
+```
+
+This little `num` will prevent any other value apart from numbers from getting into this function. If someone will try - they will get an exception. Here is a list of all type modifiers:
+
+| Modifier                 | Meaning                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| `num`                    | Only numbers (`like Number`)                                                           |
+| `string`                 | Only strings (`like String`)                                                           |
+| `bool`                   | Only booleans (`like Bool`)                                                            |
+| `void`                   | Only nulls (`like Null`)<br/>Btw, who on earth will ever need it?                      |
+| `list`                   | Only lists (`like List`)                                                               |
+| `dict`                   | Only dictionaries (`like Dict`)                                                        |
+| `func`                   | Only dictionaries (`like Dict`)                                                        |
+| `notnull`<br/>`required` | Only non-null values (opposite to `void`)                                              |
+| `object`                 | Any object<br/>(Does not really do anything, because everything in Quail is an object) |
+
+There are also other modifiers:
+
+| Modifier | Meaning                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------ |
+| `local`  | Forces write to a local variable (More info about scopes in Quail Specification Chapter 7) |
+| `final`  | Allows only one write to the variable after which it's locked                              |
+| `static` | Makes fields and methods static (You already know this one)                                |
+
+You can stack multiple modifiers:
+
+```lua
+local final string a = "Hello"
+```
+
+Or if you want for example only numbers and bools, you can create separate cases:
+
+```ts
+function negate(num | bool x) {
+    if x instanceof Number
+        return -x
+    else if x instanceof Bool
+        return not x
+}
+```
+
+This way you can handle different data. But there is another, better way which is called *method overloading*. Essentialy, it means that if you declare a couple of functions with same names, but different argument modifiers then when you'll call it, the function will automatically resolve which code to call based on what types of arguments you pass:
+
+```ts
+function negate(num x) {
+    return -x
+}
+
+function negate(bool x) {
+    return not x
+}
+```
+
+When you pass a number, the first function will be called and hen you pass a bool, the second. If you pass something different you'll get an exception. You can also declare the so-called *fallback*:
+
+```ts
+function negate(num x) {
+    return -x
+}
+
+function negate(bool x) {
+    return not x
+}
+
+function negate(x) {
+    return null
+}
+```
+
+In this case no exception will be thrown when you pass something apart from boolean and number, because there is a case which does not restrict types. These all cases are called *alternative calls*.
 
 ## Chapter XX: Annotations and decorators
 
+Annotations and decorators are advanced concepts which you won't use (at least at first) really often. So we'll go a bit faster here. Basically they modify language constructions (more specifically functions and classes) each in their own way.
+
+*Decorator* is a script-defined component. Decorator is a function which recieves class or function and output their modified version. Here is an example:
+
+```ts
+function traceExecution(f) {
+    return () -> {
+        print("Start execution")
+        f()
+        print("End execution")
+    }
+}
+
+@traceExecution
+function sayHello() {
+    print("Hello!")
+}
+
+sayHello()
+```
+
+Will output:
+
+```
+Start execution
+Hello!
+End execution
+```
+
+Basically, when `sayHello` function is created, it's original is passed into `traceExecution` which creates another function which does some its own business as well as calls the original function and this new function is then automatically places into  `sayHello`.
+
+*Annotation* is a language-defined component. This means you cannot create them. They also do some modifications. They are described in Quail Specifications. At the moment of writing of this chapter, only one annotation is available: `@Deprecated`. This can tell other developers that this functionality is deprecated, not good to use and maybe subjected to removal.
+
 ## Chapter XXI: Using external libraries. Library `lang/random`
 
+Not all functionality is accessible by default. Some is packaged into *libraries*. Library is a collection of externally defined functions, values and classes which you can use in your program. For example, if you want to generate some random numbers, you should use `lang/random` library. Let's see an example:
+
+```ts
+use "lang/random" = random
+print(random.random())
+```
+
+Here, we use the library and place it into `random` variable. From here we can access its contents. The `random` function randomizes a real number between 0 and 1. 
+
 ## Chapter XXII: Creating libraries
+In the previous chapter we've learned how to use libraries. Now we will learn how to create them.
 
-## Chapter XXIII: Events. Event handlers
+Let's return back to our calculator and take the algorithm we've used to calculate the circumference and put it into a function:
+```lua
+function circumference(R) {
+    return 2*3.14*R
+}
+```
+We can create a library with this function like that:
+1. We create a new file (let's name it `mathlib.q`)
+2. We will then write this function in this file
+3. Then, at the very bottom of the file we will return a dictionary that contains our function
 
-## Chapter XXIV: Threading. Asynchronous code
+So we will get this:
+```lua
+function circumference(R) {
+    return 2*3.14*R
+}
 
-## Chapter XXV: Preprocessor
+return {"circumference": circumference}
+```
 
-## Chapter XXVI: Variable references. Memory organization
+Now, in the main file we will write this:
+```lua
+use "mathlib.q" = math
+print(math.circumference(4))
+```
 
-## Chapter XXVII: Getting started with QML
+And that will work! So basically what `use` command does is that it grabs a file that is specified in quotes, runs it, gets what it returns and whatever is returned is placed into the variable that is specified to the right of equals sign. What's more important is that the library's runtime retains and that means that library function can access other functions in the same library.
 
-## Chapter XXVIII: Using `lang/reflect`
+Another important thing to understand is that if a library was requested earlier, its return value will be cached and when it's requested another time it won't be ran again and the cached value will be automatically returned.
 
-## Chapter XXIX: Using `lang/ji`
+## Chapter XXIII: Threading. Asynchronous code
 
-## Chapter XXX: Where to go further?
+The Quail language supports multithreading in two different ways.
+
+The first is the canonical - explicit threading. You can create a thread using `Thread` class:
+```lua
+th = Thread(function(n) {
+    through 0:n as i
+        print(i)
+}, [5])
+th.start()
+```
+First argument is a function that will be run asynchronously, the second - list of arguments that will be passed to this function. More info about Thread API is available at Quail Core Docs
+
+The second way to run asynchronous code is to use `async` keyword. If you add this keyword before some construction (for, while, through, function call, etc.) this line construction will be ran asynchronously. For example, if you want to create a perpetual background loop, you can write:
+```lua
+async while true {
+     # some background code here
+}
+```
+
+## Chapter XXIV: Preprocessor
+
+Also a topic that you won't really face that often. Preprocessor is a small program that goes through all your code before even parsing it and does some modifications. In particular (at the moment of writing) it can insert contents of an another file in executing file and replace text. Here are the examples:
+
+**Inserting:**
+
+In file `code.q`
+
+```py
+print("Hello")
+```
+
+In main file:
+
+```py
+#:include code.q
+print("Hello 2")
+```
+
+After preprocessing, main file contents will be transformed into:
+
+```py
+print("Hello")
+print("Hello 2")
+```
+
+Contents of original file won't be harmed!
+
+**Replacement:**
+
+```py
+#:alias "SAY HELLO" print("Hello")
+SAY HELLO
+```
+
+Will be transformed into
+
+```py
+print("Hello")
+```
+
+Also supports regex:
+
+```py
+#:alias "(SAY|TELL) HELLO TO (?<name>[a-zA-Z]*)" print("Hello, ${name}")
+SAY HELLO TO Mark
+```
+
+Will be transformed into
+
+```py
+print("Hello, Mark")
+```
+
+## Chapter XXV: Variable references. Memory organization
+In this chapter we will talk about how memory in Quail is organized. 
+
+First concept you should understand is that Quail is **pass-by-reference**. What does it mean? Essentially, it means that whenever you pass an object as an argument ot a function, it is not copied, only the reference to it is passed. So if the object will change its structure inside the function it also will have impact in other places where this object is used. This is also true in many other places, so be aware. 
+
+But if you don't want to pass-by-reference, but you rather want **a copy** of your object, then you have the `copy` and `clone` functions ready to help you. What's the difference? 
+
+The `copy` function creates a *shallow copy*. It means that only the top-level object is copied, but its contents are not. E.g.:
+```lua
+a = [[1, 2], [3, 4]]
+b = copy(a)
+a.add(20)
+a[0].add(10)
+print(b)
+# will output [[1, 2, 10], [3, 4]]
+```
+The list was copied, so `20` is not in `b`, but inner contents remain to be the same, so modifying them has impact everywhere else.
+
+The `clone` function on the other hand, does a full deep copy. It copies everything. Let's see it in action with abovementioned example:
+```lua
+a = [[1, 2], [3, 4]]
+b = clone(a)
+a.add(20)
+a[0].add(10)
+print(b)
+# will output [[1, 2], [3, 4]]
+```
+Now not only `a` and `b` contain two separate object, but these objects themselves contains different object, and these objects contain different objects, and these... and so on and so on
+
+After learning that you maybe want to learn about enclosing and scopes. I don't want to repeat information. These concepts are described in Quail Specification Chapter 7. Check it out, it's very easy to understand.
+
+## Chapter XXVI: Getting started with QML
+
+## Chapter XXVII: Using `lang/reflect`
+
+## Chapter XXVIII: Using `lang/ji`
+
+## Chapter XXIX: Where to go further?
 
 **Congratulations!**
 
-You have made it, you've read all the Getting Started's 30+ chapters. Now you can consider yourself a pro in Quail programming.
+You have made it, you've read all the Getting Started's 29 chapters. Now you can consider yourself a pro in Quail programming.
 
 Now I recommend you save **Quail Core Docs** as a bookmark and look through it to learn about different built-in functions, classes and methods.
 
